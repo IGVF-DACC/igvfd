@@ -221,7 +221,7 @@
         "aliases": [
             "igvf:crispr_modification_nicking"
         ],
-        "cas": "nCas9",
+        "cas": "nSpRY",
         "modality": "nicking",
         "status": "in progress",
         "cas_species": "Streptococcus pyogenes (Sp)"
