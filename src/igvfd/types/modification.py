@@ -89,6 +89,7 @@ class CrisprModification(Modification):
             'interference': 'CRISPRi',
             'knockout': 'CRISPRko',
             'localizing': 'CRISPR localizing',
+            'nicking': 'CRISPR nicking',
             'prime editing': 'CRISPR prime editing'
         }
 
