@@ -2708,7 +2708,7 @@
         "aliases": [
             "igvf:tabular_file_transcription_factor_targets"
         ],
-        "md5sum": "c9edb26ae99fee0d969f439091acdd94",
+        "md5sum": "8c7258054e2cb6c4aa5fa275d6fe0c61",
         "file_format": "tsv",
         "content_type": "transcription factor targets",
         "submitted_file_name": "/Users/igvf/igvf_files/transcription_factor_targets.tsv.gz",
