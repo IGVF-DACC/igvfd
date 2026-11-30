@@ -5,6 +5,7 @@
 * Extend `treatment_type` enum list to include `environmental`.
 * Update `treatment_term_id` regex to allow XCO ontology terms.
 * Extend `amount_units` enum list to include `μL`.
+* Extend `amount_units` enum list to include `U/mL`.
 * Update `aliases` regex to add `jacob-schreiber` as a namespace.
 
 ### Schema version 13
