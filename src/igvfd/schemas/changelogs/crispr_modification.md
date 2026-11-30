@@ -2,6 +2,8 @@
 
 ### Minor changes since schema version 4
 
+* Extend `cas` enum list to include `nSpRY`.
+* Extend `modality` enum list to include `nicking`.
 * Update `aliases` regex to add `jacob-schreiber` as a namespace.
 * Extend `fused_domain` enum list to include `PEmax-La`.
 * Update `aliases` regex to add `hongbo-liu` as a namespace.

@@ -73,6 +73,7 @@
                 "Cas13",
                 "dCas9",
                 "nCas9",
+                "nSpRY",
                 "SpG",
                 "SpRY"
             ],
@@ -130,16 +131,18 @@
                 "interference",
                 "knockout",
                 "localizing",
+                "nicking",
                 "prime editing"
             ],
             "enum_descriptions": {
-                "activation": "The CRISPR system is used to upregulate the expression of a target gene by recruiting chromatin-modifying activities that increase accessibility, including activating histone modifications and/or demethylation of repressive marks.",
-                "base editing": "The CRISPR system induces double-strand breaks at specific genomic locations to directly edit base sequences changing one base pair to another.",
-                "cutting": "Involves using a catalytically inactive Cas protein to bind to specific DNA sequences and block transcription.",
-                "interference": "CRISPR technique aimed at completely disabling a gene's function via recruiting silencing chromatin modifications.",
+                "activation": "A catalytically dead Cas protein fused to transcriptional activators or chromatin-modifying domains upregulates expression of a target gene.",
+                "base editing": "A catalytically impaired Cas protein fused to a deaminase converts one base pair to another at the target site without creating a double-strand break.",
+                "cutting": "A catalytically active Cas nuclease introduces a double-strand break at the target site.",
+                "interference": "A catalytically dead Cas protein, alone or fused to a repressor domain, binds the target sequence and reduces transcription by steric hindrance and/or repressive chromatin modifications.",
                 "knockout": "The CRISPR system is used to disrupt or delete a specific gene, rendering it non-functional.",
-                "localizing": "A form of CRSIPR gene editing that allows for precise insertions, deletions, and base conversions without creating double-strand breaks.",
-                "prime editing": "A form of CRSIPR gene editing that enables the direct conversion of one DNA base pair into another without inducing double-strand breaks."
+                "localizing": "A catalytically dead Cas protein brings a fused or recruited molecule to a target sequence without editing it, e.g. for imaging, proximity labeling, or tethering a protein of interest.",
+                "nicking": "A Cas nickase cleaves a single DNA strand at the target site, with no fused effector domain.",
+                "prime editing": "A Cas nickase fused to a reverse transcriptase, directed by a pegRNA, writes new sequence at the target site, enabling substitutions and small insertions and deletions without a double-strand break."
             },
             "submissionExample": {
                 "appscript": "activation",
