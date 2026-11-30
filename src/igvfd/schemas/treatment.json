@@ -307,7 +307,8 @@
                 "μg/mL",
                 "μM",
                 "kpa",
-                "μL"
+                "μL",
+                "U/mL"
             ],
             "submissionExample": {
                 "appscript": "mg/kg",
