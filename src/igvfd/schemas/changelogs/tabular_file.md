@@ -7,6 +7,7 @@
 
 ### Schema version 29
 
+* Extend `content_type` enum list to include `haplotype eQTL`.
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.
 * Adjust `collections` enum list to replace `Benchmark` with `CRISPR Pipeline Benchmark`.
 * Adjust `collections` enum list to replace `Morphic` with `MorPhiC`.
