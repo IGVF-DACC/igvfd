@@ -213,5 +213,17 @@
             "409d724e-067e-4744-8d5b-c8f806136d80"
         ],
         "cas_species": "Streptococcus pyogenes (Sp)"
+    },
+    {
+        "uuid": "4997557e-57cf-47f9-a0b0-c80815dfc287",
+        "lab": "j-michael-cherry",
+        "award": "HG012012",
+        "aliases": [
+            "igvf:crispr_modification_nicking"
+        ],
+        "cas": "nSpRY",
+        "modality": "nicking",
+        "status": "in progress",
+        "cas_species": "Streptococcus pyogenes (Sp)"
     }
 ]

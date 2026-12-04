@@ -64,3 +64,15 @@ def test_modification_summary(testapp, crispr_modification, gene_myc_hs):
     )
     res = testapp.get(crispr_modification['@id'])
     assert res.json.get('summary') == 'inactive CRISPR localizing SpRY-ANTI-FLAG fused to MYC'
+
+
+def test_nicking_summary(testapp, lab, award):
+    res = testapp.post_json('/crispr_modification', {
+        'award': award['@id'],
+        'lab': lab['@id'],
+        'cas': 'nSpRY',
+        'cas_species': 'Streptococcus pyogenes (Sp)',
+        'modality': 'nicking',
+    }, status=201)
+
+    assert res.json['@graph'][0]['summary'] == 'CRISPR nicking nSpRY'
