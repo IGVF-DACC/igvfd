@@ -2699,7 +2699,6 @@
         "filtered": false,
         "file_set": "igvf:basic_analysis_set",
         "controlled_access": false
-<<<<<<< HEAD
     },
     {
         "uuid": "1fd6c695-96ac-415b-df3d-c7a51e3f0a31",
@@ -2721,8 +2720,6 @@
             "IGVFFI0001GNRF"
         ],
         "controlled_access": false
-||||||| parent of bb07f6ee (add haplotype eqtl)
-=======
     },
     {
         "uuid": "d73c03c3-e086-4d9f-9b0d-55a7eaf41fc1",
@@ -2747,6 +2744,5 @@
         "filtered": false,
         "file_set": "igvf:basic_analysis_set",
         "controlled_access": false
->>>>>>> bb07f6ee (add haplotype eqtl)
     }
 ]
