@@ -2720,5 +2720,29 @@
             "IGVFFI0001GNRF"
         ],
         "controlled_access": false
+    },
+    {
+        "uuid": "d73c03c3-e086-4d9f-9b0d-55a7eaf41fc1",
+        "accession": "IGVFFI0001MLOD",
+        "lab": "j-michael-cherry",
+        "award": "HG012012",
+        "aliases": [
+            "igvf:tabular_file_haplotype_eqtl"
+        ],
+        "status": "released",
+        "release_timestamp": "2025-08-06T12:34:56Z",
+        "md5sum": "2cea1a3409a1fff21e85d412b051ab32",
+        "file_format": "tsv",
+        "content_type": "haplotype eQTL",
+        "reference_files": [
+            "IGVFFI0001GNRF",
+            "IGVFFI0001SQBZ"
+        ],
+        "submitted_file_name": "/Users/igvf/igvf_files/haplotype_eqtl.tsv.gz",
+        "file_size": 4123,
+        "upload_status": "validated",
+        "filtered": false,
+        "file_set": "igvf:basic_analysis_set",
+        "controlled_access": false
     }
 ]
