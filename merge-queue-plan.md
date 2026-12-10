@@ -8,7 +8,7 @@
 - **CircleCI** (`.circleci/config.yml`): one workflow `igvf-tests` (lint → cdk-mypy, cdk-pytest, cdk-lambda-runtime-pytest, igvfd-pytest, igvfd-check-opensearch-mappings). It has **no branch filters**, so once CircleCI builds a `gh-readonly-queue/dev/...` push, the whole suite runs. You don't need to change the config to get coverage.
 - **Integration type**: statuses on `dev` HEAD (27bdcb0a) are commit statuses named `ci/circleci: <job>`. That is the **OAuth / legacy GitHub integration**, not the CircleCI GitHub App. This matters because:
   - The "Pushes to merge queues" trigger preset exists only for GitHub App pipelines.
-  - On OAuth projects, the deciding factor is the project's **"Only build pull requests"** advanced setting. If it's ON, pushes to non-default branches (including `gh-readonly-queue/*`) are not built, the required checks never report, and every queue entry times out. This is the known failure mode in [community discussion #38199](https://github.com/orgs/community/discussions/38199).
+  - On OAuth projects, the deciding factor is the project's **"Only build pull requests"** advanced setting. If it's ON, pushes to non-default branches (including `gh-readonly-queue/*`) are not built, the required checks never report, and every queue entry times out. This is the known failure mode in [community discussion #38199](https://github.com/orgs/community/discussions/38199). **Decision: "Only build pull requests" stays OFF for igvfd and won't be turned on**, so this failure mode doesn't apply. The `merge-queue-test` demo (S2) confirmed that with it OFF, queue branches build and report all `ci/circleci: <job>` statuses with no config change.
 - **Other status reporters** on `dev` commits:
   - `AWS CodeBuild us-west-2 (ContinuousIntegrationigvfdC-…)`: defined in `cdk/infrastructure/constructs/ci.py` (`Source.git_hub(webhook=True)`, no filter groups, so it fires on every push, queue branches included).
   - `coverage/coveralls` and `coverage/coveralls (push)`. `coverage/coveralls` is currently **failure** on dev HEAD.
@@ -82,16 +82,11 @@ The queue does its own merge using the method set in the "Require merge queue" s
 
 ### 1. Pre-checks (read-only, admin)
 - In **GitHub → Settings → Branches → dev rule**, write down the exact required status check list. It **must include `ci/circleci: igvfd-check-opensearch-mappings`**; that check is what keeps stale mappings off `dev`. Confirm the rule pattern is literally `dev`: wildcard patterns can't use a merge queue. If `dev` is covered by a ruleset rather than classic protection, use a **repo-level** ruleset.
-- In **CircleCI → Project Settings → Advanced**, check **"Only build pull requests"**.
+- In **CircleCI → Project Settings → Advanced**, confirm **"Only build pull requests"** is **OFF** (it stays OFF; see step 2).
 - Note the typical igvfd-pytest wall-clock time from CircleCI Insights. It sets the queue timeout.
 
 ### 2. Make CircleCI build queue branches
-- If "Only build pull requests" is OFF, nothing is needed: all branch pushes already build.
-- If ON, either:
-  - (a) Keep it ON and add a branch override for queue branches. Recent CircleCI API v2 project settings have `advanced.pr_only_branch_overrides`; verify that this exists for the project, else ask CircleCI support to allow-list `gh-readonly-queue/.*`. Or:
-  - (b) Turn it OFF.
-
-  Prefer (a): it avoids building every pushed feature branch.
+- Nothing to do. "Only build pull requests" is OFF and stays OFF, so every branch push builds, `gh-readonly-queue/*` included. No branch override (`advanced.pr_only_branch_overrides`) or CircleCI support request is needed.
 - Optional `.circleci/config.yml` change: none required. Possible follow-up: skip `coveralls/upload` on `gh-readonly-queue/*` via `pipeline.git.branch`, to avoid noise from queue branches in Coveralls.
 
 ### 3. Decide what to do with other status reporters
