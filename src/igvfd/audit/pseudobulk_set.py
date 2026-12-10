@@ -202,6 +202,17 @@ def audit_pseudobulk_set_parent_samples_mixed_classifications_terms(value, syste
                 input_file_set_object.get('file_set_type') == 'external sequencing data'
             ):
                 return
+            # Merged pseudobulk sets take pseudobulk sets as inputs, so also
+            # look one level up for an external sequencing data curated set.
+            for nested_input_file_set in input_file_set_object.get('input_file_sets', []):
+                nested_input_file_set_object = system.get('request').embed(
+                    nested_input_file_set, INPUT_FILE_SET_EMBED
+                )
+                if (
+                    nested_input_file_set_object['@type'][0] == 'CuratedSet' and
+                    nested_input_file_set_object.get('file_set_type') == 'external sequencing data'
+                ):
+                    return
     classifications = set()
     terms = set()
     if value.get('samples', []):
