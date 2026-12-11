@@ -3,7 +3,6 @@ from igvfd.searches.defaults import DEFAULT_ITEM_TYPES
 from igvfd.searches.defaults import RESERVED_KEYS
 from igvfd.searches.defaults import TOP_HITS_ITEM_TYPES
 from igvfd.searches.fields import ResultColumnsResponseField
-from igvfd.searches.fields import BasicSearchResponseFieldWithSort
 from snosearch.interfaces import AUDIT_TITLE
 from snosearch.interfaces import MATRIX_TITLE
 from snosearch.interfaces import REPORT_TITLE
@@ -16,6 +15,7 @@ from snosearch.fields import BasicSearchResponseField
 from snosearch.fields import BasicMatrixWithFacetsResponseField
 from snosearch.fields import MissingMatrixWithFacetsResponseField
 from snosearch.fields import BasicSearchWithFacetsResponseField
+from snosearch.fields import BasicSearchWithoutFacetsResponseField
 from snosearch.fields import BasicReportWithFacetsResponseField
 from snosearch.fields import MultipleTypesReportWithFacetsResponseField
 from snosearch.fields import ClearFiltersResponseField
@@ -323,7 +323,7 @@ def search_quick_with_sort(context, request):
             'params_parser': ParamsParser(request)
         },
         response_fields=[
-            BasicSearchResponseFieldWithSort(
+            BasicSearchWithoutFacetsResponseField(
                 default_item_types=DEFAULT_ITEM_TYPES,
                 reserved_keys=RESERVED_KEYS,
             ),
