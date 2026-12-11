@@ -1,5 +1,9 @@
 ## Changelog for *`configuration_file.json`*
 
+### Minor changes since schema version 9
+
+* Extend `collections` enum list to include `CATlas`.
+
 ### Schema version 9
 
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.
