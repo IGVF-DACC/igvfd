@@ -1,5 +1,6 @@
 ## Changelog for *`donor.json`*
 
+* Extend `collections` enum list to include `CATlas`. (01/06/2027)
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`. (11/18/2026)
 * Adjust `collections` enum list to replace `Benchmark` with `CRISPR Pipeline Benchmark`. (11/18/2026)
 * Adjust `collections` enum list to replace `Morphic` with `MorPhiC`. (11/18/2026)
