@@ -404,6 +404,23 @@ def test_search_views_search_quick_with_sort(workbook, testapp):
     assert titles == sorted(titles, reverse=True)
 
 
+def test_search_views_search_quick_with_sort_post(workbook, testapp):
+    qs = 'type=User&lab=/labs/j-michael-cherry/&sort=title'
+    get = testapp.get(f'/search-quick-with-sort/?{qs}').json
+    ids = [u['@id'] for u in get['@graph']][:3]
+    r = testapp.post_json(
+        '/search-quick-with-sort/?type=User&field=title&sort=-title',
+        {'@id': ids}
+    ).json
+    assert {u['@id'] for u in r['@graph']} == set(ids)
+    assert r['total'] == 3
+    titles = [u['title'] for u in r['@graph']]
+    assert titles == sorted(titles, reverse=True)
+    testapp.post_json('/search-quick-with-sort/', ['not', 'an', 'object'], status=400)
+    testapp.post_json('/search-quick-with-sort/', {'@id': ids, 'limit': 10}, status=400)
+    testapp.post_json('/search-quick-with-sort/', {'@id': '/users/foo/'}, status=400)
+
+
 def test_search_views_dataset_summary(workbook, testapp):
     r = testapp.get(
         '/dataset-summary'
