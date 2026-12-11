@@ -431,6 +431,21 @@ def test_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
         assert {lab['@id'] for lab in r['@graph']} == set(ids)
 
 
+@pytest.mark.parametrize(
+    'body',
+    [
+        [],
+        'not an object',
+        {},
+        {'@id': []},
+        {'@id': '/users/foo/'},
+        {'@id': ['/users/foo/'], 'limit': 10},
+    ]
+)
+def test_search_views_search_quick_with_sort_post_bad_body(testapp, body):
+    testapp.post_json('/search-quick-with-sort/', body, status=400)
+
+
 def test_search_views_dataset_summary(workbook, testapp):
     r = testapp.get(
         '/dataset-summary'

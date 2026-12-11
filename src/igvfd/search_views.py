@@ -340,17 +340,18 @@ def search_quick_with_sort(context, request):
 @view_config(route_name='search-quick-with-sort', request_method='POST', permission='search')
 def search_quick_with_sort_post(context, request):
     '''
-    Read-only. Same as GET /search-quick-with-sort/, but takes the @id list as a
+    Read-only. Same as GET /search-quick-with-sort/, but takes @id list (required) as a
     JSON body for lists too long for a URL. All other params stay in the query
     string so they show up in access logs, e.g.
     POST /search-quick-with-sort/?type=File&field=accession&sort=accession&sort=uuid&limit=10
     {"@id": ["/files/IGVFFI0000AAAA/", ...]}
     '''
     body = request.json_body
-    if not isinstance(body, dict) or set(body) != {'@id'} or not isinstance(body['@id'], list):
-        raise HTTPBadRequest(explanation='JSON body must be {"@id": [...]}')
+    ids = body.get('@id') if isinstance(body, dict) else None
+    if not ids or not isinstance(ids, list) or len(body) != 1:
+        raise HTTPBadRequest(explanation='JSON body must be {"@id": [...]} with at least one @id')
     params = request.GET.dict_of_lists()
-    params.setdefault('@id', []).extend(body['@id'])
+    params.setdefault('@id', []).extend(ids)
     return request.embed(
         f'/search-quick-with-sort/?{urlencode(params, doseq=True)}',
         as_user=True,
