@@ -421,7 +421,7 @@ def test_search_views_search_quick_with_sort_post(workbook, testapp):
     testapp.post_json('/search-quick-with-sort/', {'@id': '/users/foo/'}, status=400)
 
 
-def test_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
+def test_search_view_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
     ids = [
         lab['@id'] for lab in
         anontestapp.get('/search-quick-with-sort/?type=Lab&limit=2').json['@graph']
