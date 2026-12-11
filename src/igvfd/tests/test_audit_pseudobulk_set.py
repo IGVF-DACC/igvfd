@@ -219,7 +219,9 @@ def test_audit_pseudobulk_set_mixed_classifications(
     tissue_parkinsons,
     in_vitro_cell_line,
     sample_term_adrenal_gland,
-    curated_set_external_sequencing
+    curated_set_external_sequencing,
+    pseudobulk_set_2,
+    pseudobulk_set_merged
 ):
     res = testapp.get(pseudobulk_set_base['@id'] + '@@audit')
     assert all(
@@ -251,6 +253,26 @@ def test_audit_pseudobulk_set_mixed_classifications(
         {'sample_terms': [sample_term_adrenal_gland['@id']]}
     )
     res = testapp.get(pseudobulk_set_base['@id'] + '@@audit')
+    assert all(
+        error['category'] != 'inconsistent parent samples'
+        for error in res.json['audit'].get('WARNING', [])
+    )
+    # Merged pseudobulk sets are exempted when an input pseudobulk set is
+    # called from an external sequencing data curated set.
+    testapp.patch_json(
+        pseudobulk_set_merged['@id'],
+        {'samples': [tissue['@id'], in_vitro_cell_line['@id']]}
+    )
+    res = testapp.get(pseudobulk_set_merged['@id'] + '@@audit')
+    assert any(
+        error['category'] == 'inconsistent parent samples'
+        for error in res.json['audit'].get('WARNING', [])
+    )
+    testapp.patch_json(
+        pseudobulk_set_2['@id'],
+        {'input_file_sets': [curated_set_external_sequencing['@id']]}
+    )
+    res = testapp.get(pseudobulk_set_merged['@id'] + '@@audit')
     assert all(
         error['category'] != 'inconsistent parent samples'
         for error in res.json['audit'].get('WARNING', [])
