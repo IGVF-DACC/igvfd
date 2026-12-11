@@ -396,6 +396,7 @@ def test_search_views_search_quick_with_sort(workbook, testapp):
     titles = [u['title'] for u in r.json['@graph']]
     assert titles == sorted(titles)
     assert len(r.json['@graph']) >= 22
+    assert r.json['total'] >= 22
     r = testapp.get(
         '/search-quick-with-sort/?type=User&lab=/labs/j-michael-cherry/&sort=-title'
     )

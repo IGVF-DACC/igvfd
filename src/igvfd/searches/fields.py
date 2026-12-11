@@ -1,5 +1,4 @@
 from snosearch.fields import ResponseField
-from snosearch.fields import BasicSearchResponseField
 
 from igvfd.report import get_result_columns
 
