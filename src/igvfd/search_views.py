@@ -1,3 +1,5 @@
+from urllib.parse import urlencode
+
 from pyramid.view import view_config
 from igvfd.searches.defaults import DEFAULT_ITEM_TYPES
 from igvfd.searches.defaults import RESERVED_KEYS
