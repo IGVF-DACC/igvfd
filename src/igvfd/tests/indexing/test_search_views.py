@@ -421,6 +421,16 @@ def test_search_views_search_quick_with_sort_post(workbook, testapp):
     testapp.post_json('/search-quick-with-sort/', {'@id': '/users/foo/'}, status=400)
 
 
+def test_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
+    ids = [
+        lab['@id'] for lab in
+        anontestapp.get('/search-quick-with-sort/?type=Lab&limit=2').json['@graph']
+    ]
+    for path in ('/search-quick-with-sort/', '/search-quick-with-sort'):
+        r = anontestapp.post_json(f'{path}?type=Lab', {'@id': ids}).json
+        assert {lab['@id'] for lab in r['@graph']} == set(ids)
+
+
 def test_search_views_dataset_summary(workbook, testapp):
     r = testapp.get(
         '/dataset-summary'
