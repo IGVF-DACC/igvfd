@@ -406,26 +406,23 @@ def test_search_views_search_quick_with_sort(workbook, testapp):
 
 def test_search_views_search_quick_with_sort_post(workbook, testapp):
     qs = 'type=User&lab=/labs/j-michael-cherry/&sort=title'
-    get = testapp.get(f'/search-quick-with-sort/?{qs}').json
-    ids = [u['@id'] for u in get['@graph']][:3]
+    ids = [u['@id'] for u in testapp.get(f'/search-quick-with-sort/?{qs}').json['@graph']][:3]
     r = testapp.post_json(
-        '/search-quick-with-sort/?type=User&field=title&sort=-title',
+        '/search-quick-with-sort/?type=User&field=title&sort=-title&sort=uuid',
         {'@id': ids}
     ).json
     assert {u['@id'] for u in r['@graph']} == set(ids)
     assert r['total'] == 3
     titles = [u['title'] for u in r['@graph']]
     assert titles == sorted(titles, reverse=True)
-    testapp.post_json('/search-quick-with-sort/', ['not', 'an', 'object'], status=400)
-    testapp.post_json('/search-quick-with-sort/', {'@id': ids, 'limit': 10}, status=400)
-    testapp.post_json('/search-quick-with-sort/', {'@id': '/users/foo/'}, status=400)
 
 
-def test_search_view_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
+def test_search_views_search_quick_with_sort_post_no_csrf_needed(workbook, anontestapp):
     ids = [
         lab['@id'] for lab in
         anontestapp.get('/search-quick-with-sort/?type=Lab&limit=2').json['@graph']
     ]
+    assert ids
     for path in ('/search-quick-with-sort/', '/search-quick-with-sort'):
         r = anontestapp.post_json(f'{path}?type=Lab', {'@id': ids}).json
         assert {lab['@id'] for lab in r['@graph']} == set(ids)
@@ -444,6 +441,10 @@ def test_search_view_search_quick_with_sort_post_no_csrf_needed(workbook, anonte
 )
 def test_search_views_search_quick_with_sort_post_bad_body(testapp, body):
     testapp.post_json('/search-quick-with-sort/', body, status=400)
+
+
+def test_search_views_search_quick_with_sort_post_requires_json(testapp):
+    testapp.post('/search-quick-with-sort/', '@id=/users/foo/', status=415)
 
 
 def test_search_views_dataset_summary(workbook, testapp):
