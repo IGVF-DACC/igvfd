@@ -1,5 +1,9 @@
 ## Changelog for *`model_file.json`*
 
+### Minor changes since schema version 4
+
+* Extend `collections` enum list to include `CATlas`.
+
 ### Schema version 4
 
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.

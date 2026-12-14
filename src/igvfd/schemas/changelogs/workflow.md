@@ -1,5 +1,9 @@
 ## Changelog for *`workflow.json`*
 
+### Minor changes since schema version 10
+
+* Extend `collections` enum list to include `CATlas`.
+
 ### Schema version 10
 
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.

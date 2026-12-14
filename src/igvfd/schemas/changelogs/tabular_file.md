@@ -2,6 +2,7 @@
 
 ### Minor changes since schema version 29
 
+* Extend `collections` enum list to include `CATlas`.
 * Extend `content_type` enum list to include `haplotype eQTL`.
 * Extend `content_type` enum list to include `transcription factor targets`.
 * Extend `content_type` enum list to include `reporter variant accessibility effect`.

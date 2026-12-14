@@ -2,6 +2,7 @@
 
 ### Minor changes since schema version 11
 
+* Extend `collections` enum list to include `CATlas`.
 * Extend `file_set_type` enum list to include `Markov model`.
 * Extend `file_set_type` enum list to include `linear regression`.
 

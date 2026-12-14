@@ -1,5 +1,9 @@
 ## Changelog for *`image_file.json`*
 
+### Minor changes since schema version 6
+
+* Extend `collections` enum list to include `CATlas`.
+
 ### Schema version 6
 
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.

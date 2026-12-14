@@ -1,5 +1,9 @@
 ## Changelog for *`tissue/organ.json`*
 
+### Minor changes since schema version 27
+
+* Extend `collections` enum list to include `CATlas`.
+
 ### Schema version 27
 
 * Adjust `collections` enum list to replace `TF Perturb-seq Project` with `TF Perturb-seq`.

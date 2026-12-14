@@ -2,6 +2,7 @@
 
 ### Minor changes since schema version 12
 
+* Extend `collections` enum list to include `CATlas`.
 * Extend `content_type` enum list to include `motif compendium`.
 
 ### Schema version 12
