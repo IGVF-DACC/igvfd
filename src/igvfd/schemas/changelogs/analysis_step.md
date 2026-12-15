@@ -2,6 +2,12 @@
 
 ### Minor changes since schema version 17
 
+* Extend `input_content_types` enum list to include `gene trajectory assignments`.
+* Extend `output_content_types` enum list to include `gene trajectory assignments`.
+* Extend `input_content_types` enum list to include `transcription factor trajectory associations`.
+* Extend `output_content_types` enum list to include `transcription factor trajectory associations`.
+* Extend `input_content_types` enum list to include `transcription factor trajectory scores`.
+* Extend `output_content_types` enum list to include `transcription factor trajectory scores`.
 * Extend `input_content_types` enum list to include `haplotype eQTL`.
 * Extend `output_content_types` enum list to include `haplotype eQTL`.
 * Extend `input_content_types` enum list to include `transcription factor targets`.

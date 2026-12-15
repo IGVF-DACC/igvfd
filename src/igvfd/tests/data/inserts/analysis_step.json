@@ -299,7 +299,10 @@
             "global differential expression per guide",
             "local differential expression per element",
             "global differential expression per element",
-            "pipeline dashboard"
+            "pipeline dashboard",
+            "transcription factor trajectory scores",
+            "transcription factor trajectory associations",
+            "gene trajectory assignments"
         ]
     }
 ]
