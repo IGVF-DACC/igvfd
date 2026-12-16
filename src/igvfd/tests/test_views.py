@@ -146,6 +146,11 @@ def test_collection_post_bad(anontestapp):
     anontestapp.post_json('/lab', {}, headers={'Authorization': value}, status=401)
 
 
+def test_collection_post_anonymous_missing_csrf(anontestapp):
+    res = anontestapp.post_json('/lab', {}, status=400)
+    assert res.json['detail'] == 'Missing CSRF token'
+
+
 def test_collection_actions_filtered_by_permission(workbook, testapp, anontestapp):
     res = testapp.get('/pages/')
     assert any(action for action in res.json.get('actions', []) if action['name'] == 'add')

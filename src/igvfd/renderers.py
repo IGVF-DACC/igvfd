@@ -56,6 +56,16 @@ def includeme(config):
     config.scan(__name__, categories=None)
 
 
+# POST endpoints that are read-only and take a JSON body only because their
+# params don't fit in a URL. They have no side effects, so they skip the CSRF check.
+# Never add a path here that writes.
+READ_ONLY_POST_PATHS = frozenset(
+    {
+        '/search-quick-with-sort',
+    }
+)
+
+
 def fix_request_method_tween_factory(handler, registry):
     """ Fix Request method changed by mod_wsgi.
     See: https://github.com/GrahamDumpleton/mod_wsgi/issues/2
@@ -99,6 +109,9 @@ def security_tween_factory(handler, registry):
         if request.content_type != 'application/json':
             detail = "%s is not 'application/json'" % request.content_type
             raise HTTPUnsupportedMediaType(detail)
+
+        if request.method == 'POST' and request.path.rstrip('/') in READ_ONLY_POST_PATHS:
+            return handler(request)
 
         token = request.headers.get('X-CSRF-Token')
         if token is not None:

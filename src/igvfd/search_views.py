@@ -1,9 +1,10 @@
+from urllib.parse import urlencode
+
 from pyramid.view import view_config
 from igvfd.searches.defaults import DEFAULT_ITEM_TYPES
 from igvfd.searches.defaults import RESERVED_KEYS
 from igvfd.searches.defaults import TOP_HITS_ITEM_TYPES
 from igvfd.searches.fields import ResultColumnsResponseField
-from igvfd.searches.fields import BasicSearchResponseFieldWithSort
 from snosearch.interfaces import AUDIT_TITLE
 from snosearch.interfaces import MATRIX_TITLE
 from snosearch.interfaces import REPORT_TITLE
@@ -16,6 +17,7 @@ from snosearch.fields import BasicSearchResponseField
 from snosearch.fields import BasicMatrixWithFacetsResponseField
 from snosearch.fields import MissingMatrixWithFacetsResponseField
 from snosearch.fields import BasicSearchWithFacetsResponseField
+from snosearch.fields import BasicSearchWithoutFacetsResponseField
 from snosearch.fields import BasicReportWithFacetsResponseField
 from snosearch.fields import MultipleTypesReportWithFacetsResponseField
 from snosearch.fields import ClearFiltersResponseField
@@ -323,7 +325,7 @@ def search_quick_with_sort(context, request):
             'params_parser': ParamsParser(request)
         },
         response_fields=[
-            BasicSearchResponseFieldWithSort(
+            BasicSearchWithoutFacetsResponseField(
                 default_item_types=DEFAULT_ITEM_TYPES,
                 reserved_keys=RESERVED_KEYS,
             ),
@@ -333,6 +335,27 @@ def search_quick_with_sort(context, request):
         ]
     )
     return fr.render()
+
+
+@view_config(route_name='search-quick-with-sort', request_method='POST', permission='search')
+def search_quick_with_sort_post(context, request):
+    '''
+    Read-only. Same as GET /search-quick-with-sort/, but takes @id list (required) as a
+    JSON body for lists too long for a URL. All other params stay in the query
+    string so they show up in access logs, e.g.
+    POST /search-quick-with-sort/?type=File&field=accession&sort=accession&sort=uuid&limit=10
+    {"@id": ["/files/IGVFFI0000AAAA/", ...]}
+    '''
+    body = request.json_body
+    ids = body.get('@id') if isinstance(body, dict) else None
+    if not ids or not isinstance(ids, list) or len(body) != 1:
+        raise HTTPBadRequest(explanation='JSON body must be {"@id": [...]} with at least one @id')
+    params = request.GET.dict_of_lists()
+    params.setdefault('@id', []).extend(ids)
+    return request.embed(
+        f'/search-quick-with-sort/?{urlencode(params, doseq=True)}',
+        as_user=True,
+    )
 
 
 def search_generator(request):
