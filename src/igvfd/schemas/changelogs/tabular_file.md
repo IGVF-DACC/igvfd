@@ -2,6 +2,9 @@
 
 ### Minor changes since schema version 29
 
+* Extend `content_type` enum list to include `gene trajectory assignments`.
+* Extend `content_type` enum list to include `transcription factor trajectory associations`.
+* Extend `content_type` enum list to include `transcription factor trajectory scores`.
 * Extend `collections` enum list to include `CATlas`.
 * Extend `content_type` enum list to include `haplotype eQTL`.
 * Extend `content_type` enum list to include `transcription factor targets`.

@@ -2744,5 +2744,74 @@
         "filtered": false,
         "file_set": "igvf:basic_analysis_set",
         "controlled_access": false
+    },
+    {
+        "uuid": "7e5b30f4-d48b-4d9f-9b0d-55a7eaf41fc1",
+        "accession": "IGVFFI0099GETA",
+        "lab": "j-michael-cherry",
+        "award": "HG012012",
+        "aliases": [
+            "igvf:tabular_file_gene_trajectory_assignments"
+        ],
+        "status": "released",
+        "release_timestamp": "2025-08-06T12:34:56Z",
+        "md5sum": "6df8ec7b7be6176c3d787cbdc8cd36e7",
+        "file_format": "tsv",
+        "content_type": "gene trajectory assignments",
+        "reference_files": [
+            "IGVFFI0001GNRF"
+        ],
+        "submitted_file_name": "/Users/igvf/igvf_files/gene_trajectory_assignments.tsv.gz",
+        "file_size": 92117,
+        "upload_status": "validated",
+        "filtered": false,
+        "file_set": "igvf:basic_analysis_set",
+        "controlled_access": false
+    },
+    {
+        "uuid": "81c268bc-aef4-4d9f-9b0d-55a7eaf41fc1",
+        "accession": "IGVFFI0099TFTA",
+        "lab": "j-michael-cherry",
+        "award": "HG012012",
+        "aliases": [
+            "igvf:tabular_file_transcription_factor_trajectory_associations"
+        ],
+        "status": "released",
+        "release_timestamp": "2025-08-06T12:34:56Z",
+        "md5sum": "6cb309a4592ae5e88a12461c34ff0cd4",
+        "file_format": "tsv",
+        "content_type": "transcription factor trajectory associations",
+        "reference_files": [
+            "IGVFFI0001GNRF"
+        ],
+        "submitted_file_name": "/Users/igvf/igvf_files/transcription_factor_trajectory_associations.tsv.gz",
+        "file_size": 43209,
+        "upload_status": "validated",
+        "filtered": false,
+        "file_set": "igvf:basic_analysis_set",
+        "controlled_access": false
+    },
+    {
+        "uuid": "22f28847-22f2-4d9f-9b0d-55a7eaf41fc1",
+        "accession": "IGVFFI0099TFTS",
+        "lab": "j-michael-cherry",
+        "award": "HG012012",
+        "aliases": [
+            "igvf:tabular_file_transcription_factor_trajectory_scores"
+        ],
+        "status": "released",
+        "release_timestamp": "2025-08-06T12:34:56Z",
+        "md5sum": "767353a08d8013f371eb2f6da07facda",
+        "file_format": "tsv",
+        "content_type": "transcription factor trajectory scores",
+        "reference_files": [
+            "IGVFFI0001GNRF"
+        ],
+        "submitted_file_name": "/Users/igvf/igvf_files/transcription_factor_trajectory_scores.tsv.gz",
+        "file_size": 55012,
+        "upload_status": "validated",
+        "filtered": false,
+        "file_set": "igvf:basic_analysis_set",
+        "controlled_access": false
     }
 ]
